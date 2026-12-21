@@ -1,0 +1,17 @@
+id: 50800594421-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-21T12:28:11Z'
+ended_at: '2026-12-21T12:39:06Z'
+commit: 829509a9d4628b9f7747b4951df0b1fbbfad037e
+work_list: sha256:5a4863cd13d97f55c766f709cd15ba8d7971eefb6004e08bb96bbce284a98bdd
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.77.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 1
+outcome: agent_failed
+url: https://github.com/lmodel/capec/actions/runs/50800594421/attempts/1
