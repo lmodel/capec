@@ -40,6 +40,11 @@ exclude = [
   # re-run passed each time. It answers elsewhere in under a second. Drop
   # this if CI reaches it reliably again.
   '^https://www\.sepses\.org/',
+  # The README's badge images. Both services often time out for a CI runner
+  # on every retry while answering elsewhere. Drop this if CI reaches them
+  # reliably again.
+  '^https://img\.shields\.io/',
+  '^https://api\.scorecard\.dev/',
 ]
 
 # knowledge_bundle is a symlink to .lokf/knowledge (the Obsidian vault entry
