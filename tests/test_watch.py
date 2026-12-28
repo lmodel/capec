@@ -169,19 +169,19 @@ def test_a_new_news_item_asks_for_a_person(watch, monkeypatch, capsys):
 @pytest.mark.parametrize(
     "failure",
     [
-        urllib.error.URLError("refused"),
+        urllib.error.URLError(OSError("refused")),
         http.client.RemoteDisconnected("cut off"),
         EOFError("cut off"),
         ValueError("too large"),
     ],
 )
-def test_a_check_that_cannot_finish_fails_and_the_rest_still_run(
+def test_a_check_that_cannot_finish_leaves_the_rest_to_run(
     watch, monkeypatch, capsys, failure
 ):
     answers = _answers(watch)
     answers[watch.LIST_PAGE] = failure
     code, out = _run(watch, monkeypatch, capsys, answers)
-    assert code == 1
+    assert code == (2 if watch._unanswered(failure) else 1)
     assert "The list page check could not finish" in out
     assert "The text of the Terms of Use is the pinned text." in out
 
@@ -253,3 +253,24 @@ def test_the_report_is_written_where_asked(watch, monkeypatch, capsys, tmp_path)
     assert watch.main(["--report", str(report)]) == 0
     assert "Pinned version: CAPEC 3.9" in report.read_text(encoding="utf-8")
     capsys.readouterr()
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
