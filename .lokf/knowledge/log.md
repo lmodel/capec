@@ -1,5 +1,12 @@
 # Change Log
 
+## 2027-01-02
+
+* **Changed**: knowledge-librarian.yaml now fires daily, going ahead on one weekday the repository picks or names, and runs as six jobs (earlier, refresh, apply, publish, record, keep); its header comment says so.
+* **Changed**: knowledge-release.yaml also packs an evidence table and, when `KNOWLEDGE_M365_ENABLED` is set, Copilot skill zips, and skips unchanged releases unless `force` is given; its header comment says so.
+* **Changed**: knowledge-sync.yaml runs daily (`10 4 * * *`), not weekly; its header comment says so.
+* **Changed**: SECURITY.md now names two release assets, the adapt copy and the bundle zip, and no longer names a Copilot skill zip there.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

@@ -12,7 +12,7 @@ sources:
     resource: SECURITY.md
 generated:
   by: process:ktl-librarian
-  at: "2026-11-04T02:37:57Z"
+  at: "2027-01-02T12:22:35Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -23,7 +23,7 @@ verified:
 
 Report a vulnerability through GitHub's private vulnerability reporting. Only the latest release receives fixes.[^security.md]
 
-The release carries the adapt copy, the bundle as a zip and a Copilot skill zip, each with a checksum and a build-provenance attestation.[^security.md]
+The release carries the adapt copy and the bundle as a zip, each with a checksum and a build-provenance attestation.[^security.md]
 
 The catalogue is data that this repository treats as data. Tests convert and validate it, and nothing executes it.[^security.md]
 
